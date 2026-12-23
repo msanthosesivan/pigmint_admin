@@ -22,6 +22,7 @@ Sign in with the password from `.env.local`. Without one, the password is `pigmi
 ## What it edits
 
 - **Work**: add, edit, reorder and delete projects; upload an image; set the name, industry, year, service, problem and solution; choose which show on the home page.
+- **What we make**: the page heading and intro; add, edit, reorder and delete categories and their items; upload an image for each, plus an optional video and sound per category; the materials strip and closing message.
 - **Home page**: tagline, hero line, showreel video and poster, the "Why packaging" paragraph, the legacy line and the three numbers.
 - **About page**: intro, founder name, role, line and photo.
 - **Site details**: WhatsApp number, email, location, social links, parent company and years.
