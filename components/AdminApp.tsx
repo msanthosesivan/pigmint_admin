@@ -1,56 +1,11 @@
 "use client";
 import { useRef, useState } from "react";
 import type { Content, Message, Project } from "@/lib/content";
+import { Field, IMG, Media } from "./fields";
+import MakeTab from "./MakeTab";
 
-type Tab = "work" | "home" | "about" | "site" | "messages";
-const TABS: [Tab, string][] = [["work", "Work"], ["home", "Home page"], ["about", "About page"], ["site", "Site details"], ["messages", "Messages"]];
-
-async function upload(file: File): Promise<string> {
-  const fd = new FormData();
-  fd.append("file", file);
-  const res = await fetch("/api/upload", { method: "POST", body: fd });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Upload failed.");
-  return data.url as string;
-}
-
-function Field({ label, value, onChange, area, hint }: { label: string; value: string; onChange: (v: string) => void; area?: boolean; hint?: string }) {
-  return (
-    <label>{label}
-      {area ? <textarea value={value} onChange={(e) => onChange(e.target.value)} /> : <input type="text" value={value} onChange={(e) => onChange(e.target.value)} />}
-      {hint && <span className="hint">{hint}</span>}
-    </label>
-  );
-}
-
-function Media({ label, url, accept, onChange, notify, empty }: { label: string; url: string; accept: string; onChange: (v: string) => void; notify: (m: string) => void; empty: string }) {
-  const input = useRef<HTMLInputElement>(null);
-  const [busy, setBusy] = useState(false);
-  const isVideo = /\.(mp4|webm)$/i.test(url);
-  async function pick(e: React.ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0];
-    e.target.value = "";
-    if (!f) return;
-    setBusy(true);
-    try { onChange(await upload(f)); notify("Uploaded. Press Save to publish."); }
-    catch (err) { notify((err as Error).message); }
-    setBusy(false);
-  }
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <div className="adm-thumb">
-        {url ? (isVideo ? <video src={url} muted controls /> : <img src={url} alt="" />) : empty}
-      </div>
-      <input ref={input} type="file" accept={accept} hidden onChange={pick} />
-      <div className="adm-row">
-        <button type="button" onClick={() => input.current?.click()} disabled={busy}>{busy ? "Uploading" : url ? "Replace " + label : "Upload " + label}</button>
-        {url && <button type="button" className="del" onClick={() => onChange("")}>Remove</button>}
-      </div>
-    </div>
-  );
-}
-
-const IMG = "image/jpeg,image/png,image/webp,image/avif,image/gif";
+type Tab = "work" | "make" | "home" | "about" | "site" | "messages";
+const TABS: [Tab, string][] = [["work", "Work"], ["make", "What we make"], ["home", "Home page"], ["about", "About page"], ["site", "Site details"], ["messages", "Messages"]];
 
 export default function AdminApp({ initial, initialMessages, defaultPassword, dataDir, dataFound, siteUrl }: { initial: Content; initialMessages: Message[]; defaultPassword: boolean; dataDir: string; dataFound: boolean; siteUrl: string }) {
   const [c, setC] = useState<Content>(initial);
@@ -145,6 +100,8 @@ export default function AdminApp({ initial, initialMessages, defaultPassword, da
             ))}
           </>
         )}
+
+        {tab === "make" && <MakeTab make={c.make} edit={(fn) => edit((d) => fn(d.make))} notify={notify} />}
 
         {tab === "home" && (
           <>

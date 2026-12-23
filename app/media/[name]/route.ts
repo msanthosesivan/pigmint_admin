@@ -3,7 +3,7 @@ import path from "path";
 import { UPLOAD_DIR } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
-const MIME: Record<string, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif", gif: "image/gif", mp4: "video/mp4", webm: "video/webm" };
+const MIME: Record<string, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif", gif: "image/gif", mp4: "video/mp4", webm: "video/webm", mp3: "audio/mpeg", m4a: "audio/mp4" };
 
 /** Serves dashboard uploads, with byte-range support so video plays everywhere. */
 export async function GET(req: Request, { params }: { params: { name: string } }) {

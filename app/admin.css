@@ -32,3 +32,14 @@
 .adm-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .adm-login form{width:min(380px,100%);display:flex;flex-direction:column;gap:16px}
 @media (max-width:640px){.adm-proj{grid-template-columns:minmax(0,1fr)}.adm-thumb{max-width:240px}}
+.adm-stack{display:flex;flex-direction:column;gap:14px}
+.adm-card h3{font-size:17px}
+.adm-thumb audio{width:100%}
+.adm-cat summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;cursor:pointer;list-style:none}
+.adm-cat summary::-webkit-details-marker{display:none}
+.adm-cat summary::before{content:"+";width:16px;font-size:20px;color:var(--em)}
+.adm-cat[open] summary::before{content:"\2212"}
+.adm-cat summary .t{font:600 20px Outfit,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.adm-cat summary:focus-visible{outline:2px solid var(--em);outline-offset:4px;border-radius:6px}
+.adm-cat[open]>*+*{margin-top:16px}
+.adm-item{border-top:1px solid var(--line);padding-top:16px}

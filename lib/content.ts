@@ -4,6 +4,7 @@
 // TODO: swap these read/write functions for a database when one is chosen.
 import { promises as fs } from "fs";
 import path from "path";
+import { MAKE_DEFAULTS, normaliseMake, type Make } from "./make";
 
 export type Project = {
   id: string; name: string; year: string; industry: string;
@@ -15,6 +16,7 @@ export type Content = {
   site: { email: string; whatsapp: string; location: string; instagram: string; linkedin: string; parent: string; years: string };
   home: { tagline: string; heroLine: string; reelHeading: string; reelVideo: string; reelPoster: string; manifesto: string; legacyLine: string; stats: Stat[] };
   about: { intro: string; founderName: string; founderRole: string; founderLine: string; founderPhoto: string };
+  make: Make;
   projects: Project[];
 };
 export type Message = { id: string; name: string; message: string; at: string };
@@ -48,6 +50,7 @@ export const DEFAULTS: Content = {
     intro: "pigmint solves packaging problems. We find what's wrong with your pack, then fix it. On screen and on the shelf.",
     founderName: "Santhose Sivan", founderRole: "Founder", founderLine: "", founderPhoto: "",
   },
+  make: MAKE_DEFAULTS,
   projects: [
     P("thinai", "Thinai & Co.", "2026", "Bakery", "make", "Bags that crushed the bake", "Gable carry box with a die-cut handle", "gable", true),
     P("kaapi", "Kaapi Kadai", "2026", "Beverage", "design", "Lost on the shelf", "Filter coffee sleeve pack with a window", "sleeve", true),
@@ -94,7 +97,7 @@ export function normalise(raw: any): Content {
     problem: str(p?.problem, 160), solution: str(p?.solution, 160),
     image: str(p?.image, 300), art: str(p?.art, 20), featured: !!p?.featured,
   }));
-  return { site, home, about, projects };
+  return { site, home, about, make: normaliseMake(r.make), projects };
 }
 
 export async function getContent(): Promise<Content> {
